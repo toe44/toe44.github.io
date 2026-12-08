@@ -9,25 +9,32 @@
     font-family: "CreatoDisplay";
     src: url("CreatoDisplay-Bold.otf");
   }
-  body { font-family: "CreatoDisplay", sans-serif; max-width: 700px; margin: 40px auto; padding: 0 20px; background: #111; color: #eee; line-height: 1.5; }
+  body { font-family: "CreatoDisplay", sans-serif; margin: 0; background: #111; color: #eee; line-height: 1.5; }
   a { color: #7cc4ff; }
+  .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 20px; box-sizing: border-box; }
+  .content { max-width: 700px; margin: 0 auto; padding: 40px 20px; }
   .project { border: 1px solid #333; border-radius: 8px; padding: 0 16px; margin-bottom: 16px; }
 </style>
 </head>
 <body>
-  <h1>didy</h1>
-  <p>I make didy stuff.</p>
+  <section class="hero">
+    <h1>Hello It's me, Toe</h1>
+  </section>
 
-  <h2>Projects</h2>
-  <div class="project">
-    <h3>Project One</h3>
-    <img src="pear.jpg" alt="My photo" style="max-width:100%">
-    <p>aidsbean2</a></p>
-  </div>
-  <div class="project">
-    <h3>Project Two</h3>
-    <img src="pear.jpg" alt="My photo" style="max-width:100%">
-    <p>aids bean</a></p>
+  <div class="content">
+    <p>I make didy stuff.</p>
+
+    <h2>Projects</h2>
+    <div class="project">
+      <h3>Project One</h3>
+      <img src="pear.jpg" alt="My photo" style="max-width:100%">
+      <p>aidsbean2</p>
+    </div>
+    <div class="project">
+      <h3>Project Two</h3>
+      <img src="pear.jpg" alt="My photo" style="max-width:100%">
+      <p>aids bean</p>
+    </div>
   </div>
 </body>
 </html>
