@@ -12,9 +12,18 @@
   body { font-family: "CreatoDisplay", sans-serif; margin: 0; background: #111; color: #eee; line-height: 1.5; }
   a { color: #7cc4ff; }
   .hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 20px; box-sizing: border-box; }
-  .subtitle { margin: -18px 0 0; font-size: 0.9rem; color: #999; }
+  .hero h1 { margin: 0; }
+  .subtitle { margin: -8px 0 0; font-size: 0.9rem; color: #999; }
   .content { max-width: 700px; margin: 0 auto; padding: 40px 20px; }
   .project { border: 1px solid #333; border-radius: 8px; padding: 0 16px; margin-bottom: 16px; }
+  .divider { border: 0; border-top: 1px solid #333; margin: 16px 0; }
+  .carousel { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; border-radius: 10px; border: 1px solid #333; background: #000; scrollbar-width: none; }
+  .carousel::-webkit-scrollbar { display: none; }
+  .carousel img { flex: 0 0 100%; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; scroll-snap-align: start; }
+  .arrows { display: flex; justify-content: center; gap: 12px; margin: 12px 0 16px; }
+  .arrows button { width: 42px; height: 42px; border-radius: 50%; border: 1px solid #fff; background: transparent; color: #fff; font-family: inherit; font-size: 1.1rem; cursor: pointer; transition: 0.2s; }
+  .arrows button:hover { background: #fff; color: #111; }
+  .arrows button:active { transform: scale(0.92); }
 </style>
 </head>
 <body>
@@ -24,18 +33,38 @@
   </section>
 
   <div class="content">
-    <p>I make didy stuff.</p>
-    <h2>Projects</h2>
     <div class="project">
-      <h3>Project One</h3>
-      <img src="pear.jpg" alt="My photo" style="max-width:100%">
-      <p>aidsbean2</p>
+      <img src="StaticRemakeCroppedLogo.jpg" alt="STATIC Logo" style="max-width:100%">
+      <img src="StaticKeyart.jpg" alt="STATIC Cover" style="max-width:100%">
+      <p>A commercial game I released on the Meta Quest store. <a href="#">View on Meta Quest</a></p>
+
+      <hr class="divider">
+
+      <h4>Development screenshots</h4>
+      <div class="carousel">
+        <img src="dev1.jpg" alt="Development screenshot 1">
+        <img src="dev2.jpg" alt="Development screenshot 2">
+        <img src="dev3.jpg" alt="Development screenshot 3">
+      </div>
+      <div class="arrows">
+        <button aria-label="Previous" onclick="slide(this, -1)">&lt;</button>
+        <button aria-label="Next" onclick="slide(this, 1)">&gt;</button>
+      </div>
     </div>
+
+    <h2>Other Projects</h2>
     <div class="project">
       <h3>Project Two</h3>
       <img src="pear.jpg" alt="My photo" style="max-width:100%">
       <p>aids bean</p>
     </div>
   </div>
+
+  <script>
+    function slide(button, direction) {
+      const carousel = button.closest(".project").querySelector(".carousel");
+      carousel.scrollBy({ left: direction * carousel.clientWidth, behavior: "smooth" });
+    }
+  </script>
 </body>
 </html>
